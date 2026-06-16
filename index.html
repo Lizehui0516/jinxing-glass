@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jinxing Glass — Premium Glassware Manufacturer & Exporter</title>
-    <meta name="description" content="Jinxing Glass — China's leading glassware manufacturer. Daily output 500,000 pieces. Wine glasses, beer glasses, jugs, shot glasses. Export to UAE, Middle East, worldwide.">
+    <title>Jinxing Glass Export — Premium Glassware from China</title>
+    <meta name="description" content="Jinxing Glass — China's premier glassware manufacturer. 500,000 pcs daily capacity. Wine glasses, beer mugs, jugs, shot glasses for global export. Direct from manufacturer.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -36,7 +36,7 @@
         }
         .nav-logo {
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: #1a1a2e;
             letter-spacing: -0.5px;
         }
@@ -88,16 +88,22 @@
             align-items: center;
         }
         .hero h1 {
-            font-size: 3.2rem;
+            font-size: 3rem;
             font-weight: 700;
             line-height: 1.15;
             margin-bottom: 20px;
             letter-spacing: -1px;
         }
         .hero h1 span { color: #c4975a; }
-        .hero p {
+        .hero .subtitle {
             font-size: 1.1rem;
-            color: rgba(255,255,255,0.75);
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .hero p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.65);
             margin-bottom: 32px;
             max-width: 520px;
         }
@@ -127,6 +133,7 @@
             transition: all 0.3s;
             border: none;
             cursor: pointer;
+            display: inline-block;
         }
         .btn-primary:hover { background: #b38647; transform: translateY(-1px); }
         .btn-secondary {
@@ -139,6 +146,7 @@
             font-size: 0.95rem;
             border: 1px solid rgba(255,255,255,0.3);
             transition: all 0.3s;
+            display: inline-block;
         }
         .btn-secondary:hover { border-color: #c4975a; color: #c4975a; }
         
@@ -238,14 +246,40 @@
         }
         .product-card img {
             width: 100%;
-            height: 280px;
+            height: 240px;
             object-fit: cover;
+            background: white;
         }
         .product-card .info {
             padding: 20px;
         }
         .product-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-        .product-card p { font-size: 0.85rem; color: #888; line-height: 1.5; }
+        .product-card .desc { font-size: 0.85rem; color: #888; margin-bottom: 12px; line-height: 1.5; }
+        
+        .specs-toggle {
+            font-size: 0.8rem;
+            color: #c4975a;
+            cursor: pointer;
+            font-weight: 500;
+            user-select: none;
+            display: inline-block;
+        }
+        .specs-toggle:hover { text-decoration: underline; }
+        .specs-table {
+            display: none;
+            margin-top: 8px;
+            font-size: 0.78rem;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .specs-table.show { display: table; }
+        .specs-table th, .specs-table td {
+            padding: 3px 6px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .specs-table th { color: #999; font-weight: 500; }
+        .specs-table td { color: #555; }
         
         /* Catalog */
         .catalog-grid {
@@ -258,12 +292,15 @@
             border-radius: 12px;
             overflow: hidden;
             aspect-ratio: 16/9;
+            cursor: zoom-in;
         }
         .catalog-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.3s;
         }
+        .catalog-item:hover img { transform: scale(1.03); }
         .catalog-overlay {
             position: absolute;
             bottom: 0; left: 0; right: 0;
@@ -273,6 +310,24 @@
         }
         .catalog-overlay h3 { font-size: 1.3rem; margin-bottom: 4px; }
         .catalog-overlay p { font-size: 0.85rem; opacity: 0.8; }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .lightbox.show { display: flex; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 8px;
+        }
         
         /* Contact */
         .contact {
@@ -353,10 +408,10 @@
                 text-align: center;
                 padding: 60px 24px;
             }
-            .hero h1 { font-size: 2.2rem; }
+            .hero h1 { font-size: 2rem; }
             .hero p { margin: 0 auto 32px; }
             .hero-stats { justify-content: center; }
-            .hero-btns { justify-content: center; }
+            .hero-btns { justify-content: center; flex-wrap: wrap; }
             .hero-image { display: none; }
             .about-grid { grid-template-columns: 1fr; }
             .about-features { grid-template-columns: 1fr; }
@@ -369,6 +424,9 @@
     </style>
 </head>
 <body>
+    <div id="lightbox" class="lightbox" onclick="this.classList.remove('show')">
+        <img id="lightbox-img" src="" alt="Enlarged catalog view">
+    </div>
     <nav>
         <div class="nav-inner">
             <div class="nav-logo">JINXING <span>GLASS</span></div>
@@ -384,16 +442,17 @@
     <section class="hero">
         <div class="hero-inner">
             <div>
-                <h1>Premium Glassware<br><span>Manufactured at Scale</span></h1>
-                <p>Jinxing Glass — China's leading glassware exporter. 500,000 pieces daily capacity. Serving hotels, restaurants, retailers, and distributors across the Middle East and worldwide.</p>
+                <div class="subtitle">Premium Glassware · Factory Direct</div>
+                <h1>Glass Manufacturing<br><span>at Unmatched Scale</span></h1>
+                <p>Jinxing Glass — since 1996. 500,000 pieces daily capacity. Serving hotels, restaurants, distributors, and retailers across the Middle East, Africa, Europe, and beyond.</p>
                 <div class="hero-stats">
+                    <div class="hero-stat">
+                        <h3>1996</h3>
+                        <p>Founded</p>
+                    </div>
                     <div class="hero-stat">
                         <h3>500K</h3>
                         <p>Daily Output</p>
-                    </div>
-                    <div class="hero-stat">
-                        <h3>22 Yrs</h3>
-                        <p>Manufacturing</p>
                     </div>
                     <div class="hero-stat">
                         <h3>1000+</h3>
@@ -416,39 +475,38 @@
             <div class="about-grid">
                 <div>
                     <div class="section-label">About Us</div>
-                    <h2 class="section-title">Factory-Direct Glassware<br>from Yiwu, China</h2>
+                    <h2 class="section-title">A Legacy of Glass<br>Excellence Since 1996</h2>
                     <p class="section-sub" style="margin-bottom: 24px;">
-                        Based in Yiwu — the world's largest wholesale market — Jinxing Glass has been manufacturing premium glassware for over two decades. Our products serve hotels, restaurants, bars, and retailers across the globe.
+                        Jinxing Glass is a premier Chinese glassware manufacturer with state-of-the-art automated production lines. We specialize in machine-pressed and machine-blown glassware — from wine glasses and beer mugs to decorative jugs and shot glasses.
                     </p>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 8px;">
-                        <strong>📍 Location:</strong> Yiwu, Zhejiang, China
+                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 24px;">
+                        <strong>📍 Located in:</strong> Chongqing, China · Global export through our trade channel
                     </p>
-
                     <div class="about-features">
                         <div class="about-feature">
                             <div class="icon">🏭</div>
                             <h4>Mass Production</h4>
-                            <p>500,000 pieces daily — machine-made precision at scale</p>
+                            <p>500,000 pieces daily — automated machine pressing & blowing lines</p>
                         </div>
                         <div class="about-feature">
-                            <div class="icon">📦</div>
-                            <h4>Stretch Forming</h4>
-                            <p>Seamless one-piece forming technology for superior finish</p>
+                            <div class="icon">🔧</div>
+                            <h4>Multiple Processes</h4>
+                            <p>Stretch forming, two-piece jointed, machine-blown & pressed</p>
                         </div>
                         <div class="about-feature">
-                            <div class="icon">🌍</div>
+                            <div class="icon">📋</div>
+                            <h4>Full Specs Available</h4>
+                            <p>Detailed dimensions, capacity, and weight for every product</p>
+                        </div>
+                        <div class="about-feature">
+                            <div class="icon">🚢</div>
                             <h4>Export Ready</h4>
-                            <p>Packed for international shipping, competitive MOQ</p>
-                        </div>
-                        <div class="about-feature">
-                            <div class="icon">✓</div>
-                            <h4>Quality Control</h4>
-                            <p>Rigorous QC from raw material to finished product</p>
+                            <p>Competitive MOQ, professional packing, global shipping</p>
                         </div>
                     </div>
                 </div>
                 <div class="about-image">
-                    <img src="images/page_spread_wine.jpg" alt="Jinxing Glass Production" loading="lazy">
+                    <img src="images/page_spread_wine.jpg" alt="Jinxing Glass Product Showcase" loading="lazy">
                 </div>
             </div>
         </div>
@@ -457,50 +515,119 @@
     <section id="products" class="products">
         <div class="section-inner">
             <div class="section-label">Product Lines</div>
-            <h2 class="section-title">Comprehensive Glassware<br>for Every Need</h2>
-            <p class="section-sub">From wine glasses to water jugs, shot glasses to storage jars — a complete range for hospitality, retail, and wholesale.</p>
+            <h2 class="section-title">Comprehensive Glassware<br>for Every Market</h2>
+            <p class="section-sub">From fine wine glasses to durable beer mugs, elegant jugs to precision shot glasses — a full range backed by factory-direct pricing and massive capacity. Click specs to view detailed dimensions.</p>
             
             <div class="products-grid">
                 <div class="product-card">
                     <img src="images/product_wine_1.jpg" alt="Machine-made wine glasses" loading="lazy">
                     <div class="info">
                         <h3>🍷 Wine Glasses</h3>
-                        <p>Integrated stretch-formed wine glasses. 60ml–690ml capacities. Perfect for hotels, restaurants, and bars. Multiple stemware styles available.</p>
+                        <p class="desc">Integrated stretch-formed wine glasses. Cap 60ml–690ml. Machine-made one-piece seamless forming. Ideal for hotels, restaurants, bars.</p>
+                        <span class="specs-toggle" onclick="toggleSpecs('specs1')">▼ View specifications</span>
+                        <table class="specs-table" id="specs1">
+                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
+                            <tr><td>L10</td><td>112mm</td><td>60ml</td><td>83g</td></tr>
+                            <tr><td>L11</td><td>135mm</td><td>125ml</td><td>110g</td></tr>
+                            <tr><td>L12</td><td>142mm</td><td>160ml</td><td>130g</td></tr>
+                            <tr><td>L13</td><td>152mm</td><td>185ml</td><td>137g</td></tr>
+                            <tr><td>3058</td><td>178mm</td><td>205ml</td><td>173g</td></tr>
+                            <tr><td>3065</td><td>183mm</td><td>240ml</td><td>195g</td></tr>
+                            <tr><td>3057</td><td>197mm</td><td>340ml</td><td>206g</td></tr>
+                            <tr><td>3011</td><td>208mm</td><td>430ml</td><td>252g</td></tr>
+                            <tr><td>M1-3</td><td>230mm</td><td>450ml</td><td>259g</td></tr>
+                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with 50+ wine glass models available</td></tr>
+                        </table>
                     </div>
                 </div>
                 <div class="product-card">
                     <img src="images/product_glass_1.jpg" alt="Beer and beverage glasses" loading="lazy">
                     <div class="info">
                         <h3>🍺 Beer & Beverage</h3>
-                        <p>Machine-blown beer mugs, juice glasses, and tumblers. Durable, dishwasher-safe. Ideal for high-volume hospitality operations.</p>
+                        <p class="desc">Machine-blown beer mugs, juice glasses, tumblers. Durable, dishwasher-safe. Perfect for high-volume hospitality.</p>
+                        <span class="specs-toggle" onclick="toggleSpecs('specs2')">▼ View specifications</span>
+                        <table class="specs-table" id="specs2">
+                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
+                            <tr><td>3611</td><td>83mm</td><td>300ml</td><td>180g</td></tr>
+                            <tr><td>3612</td><td>92mm</td><td>410ml</td><td>200g</td></tr>
+                            <tr><td>3310</td><td>104mm</td><td>480ml</td><td>186g</td></tr>
+                            <tr><td>1036</td><td>115mm</td><td>270ml</td><td>255g</td></tr>
+                            <tr><td>1037</td><td>143mm</td><td>350ml</td><td>275g</td></tr>
+                            <tr><td>D079</td><td>131mm</td><td>442ml</td><td>252g</td></tr>
+                            <tr><td>1418</td><td>115mm</td><td>270ml</td><td>250g</td></tr>
+                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with beer & beverage specs available</td></tr>
+                        </table>
                     </div>
                 </div>
                 <div class="product-card">
                     <img src="images/product_jug_1.jpg" alt="Glass jugs and pitchers" loading="lazy">
                     <div class="info">
                         <h3>🥤 Jugs & Pitchers</h3>
-                        <p>Decorative and functional glass jugs. 500ml–1800ml. Multiple surface patterns — dots, stripes, diamonds. Great for tabletop and giftware.</p>
+                        <p class="desc">Decorative and functional glass jugs. 500ml–1800ml. Multiple surface patterns — dots, stripes, diamonds, honeycomb.</p>
+                        <span class="specs-toggle" onclick="toggleSpecs('specs3')">▼ View specifications</span>
+                        <table class="specs-table" id="specs3">
+                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
+                            <tr><td>YZ04</td><td>156mm</td><td>500ml</td><td>420g</td></tr>
+                            <tr><td>YZ08</td><td>240mm</td><td>1100ml</td><td>710g</td></tr>
+                            <tr><td>YZ01</td><td>214mm</td><td>1300ml</td><td>800g</td></tr>
+                            <tr><td>YZ07</td><td>200mm</td><td>1600ml</td><td>850g</td></tr>
+                            <tr><td>YZ10</td><td>256mm</td><td>1800ml</td><td>815g</td></tr>
+                            <tr><td>1.8L Jug</td><td>236mm</td><td>1800ml</td><td>1050g</td></tr>
+                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with 30+ jug models available</td></tr>
+                        </table>
                     </div>
                 </div>
                 <div class="product-card">
                     <img src="images/product_wine_2.jpg" alt="Pressed shot glasses" loading="lazy">
                     <div class="info">
                         <h3>🥃 Shot & Liqueur</h3>
-                        <p>Pressed shot glasses in various designs. 10ml–60ml. Solid, weighty feel. Mini-bars, events, and promotional use.</p>
+                        <p class="desc">Pressed shot glasses. 10ml–60ml. Solid, weighty feel for bars, minibars, events, and promotion.</p>
+                        <span class="specs-toggle" onclick="toggleSpecs('specs4')">▼ View specifications</span>
+                        <table class="specs-table" id="specs4">
+                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
+                            <tr><td>T601</td><td>68mm</td><td>45ml</td><td>84g</td></tr>
+                            <tr><td>T612</td><td>68mm</td><td>53ml</td><td>85g</td></tr>
+                            <tr><td>T15</td><td>89mm</td><td>60ml</td><td>96g</td></tr>
+                            <tr><td>B001</td><td>62mm</td><td>10ml</td><td>25g</td></tr>
+                            <tr><td>5030</td><td>70mm</td><td>27ml</td><td>97g</td></tr>
+                            <tr><td>K605</td><td>60mm</td><td>60ml</td><td>70g</td></tr>
+                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with 40+ shot glass models available</td></tr>
+                        </table>
                     </div>
                 </div>
                 <div class="product-card">
-                    <img src="images/product_wine_3.jpg" alt="Wine glasses collection" loading="lazy">
+                    <img src="images/product_wine_3.jpg" alt="Two-piece jointed stemware" loading="lazy">
                     <div class="info">
-                        <h3>🔧 Two-Piece Stemware</h3>
-                        <p>Machine-made jointed wine glasses. Champagne flutes, cocktail glasses. Elegant design meets production efficiency.</p>
+                        <h3>🔧 Jointed Stemware</h3>
+                        <p class="desc">Two-piece jointed wine glasses, champagne flutes, cocktail glasses. Elegant design meets production efficiency.</p>
+                        <span class="specs-toggle" onclick="toggleSpecs('specs5')">▼ View specifications</span>
+                        <table class="specs-table" id="specs5">
+                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
+                            <tr><td>6135</td><td>198mm</td><td>305ml</td><td>168g</td></tr>
+                            <tr><td>6136</td><td>201mm</td><td>330ml</td><td>170g</td></tr>
+                            <tr><td>5302</td><td>193mm</td><td>490ml</td><td>255g</td></tr>
+                            <tr><td>6139L</td><td>224mm</td><td>540ml</td><td>210g</td></tr>
+                            <tr><td>5301</td><td>230mm</td><td>200ml</td><td>164g</td></tr>
+                            <tr><td>LX01</td><td>245mm</td><td>155ml</td><td>179g</td></tr>
+                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with 40+ jointed stemware models</td></tr>
+                        </table>
                     </div>
                 </div>
                 <div class="product-card">
                     <img src="images/product_wine_4.jpg" alt="Storage jars and decanters" loading="lazy">
                     <div class="info">
-                        <h3>🏺 Storage & Decanters</h3>
-                        <p>Glass storage jars (800ml–3000ml), decanters, ice buckets, and ashtrays. For kitchen, bar, and home use.</p>
+                        <h3>🏺 Storage & Barware</h3>
+                        <p class="desc">Glass storage jars, decanters, ice buckets, ashtrays. For kitchen, bar, and home use. Giftset combos available.</p>
+                        <span class="specs-toggle" onclick="toggleSpecs('specs6')">▼ View specifications</span>
+                        <table class="specs-table" id="specs6">
+                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
+                            <tr><td>800ST</td><td>179mm</td><td>800ml</td><td>583g</td></tr>
+                            <tr><td>1300</td><td>200mm</td><td>1300ml</td><td>620g</td></tr>
+                            <tr><td>3000</td><td>280mm</td><td>3000ml</td><td>1195g</td></tr>
+                            <tr><td>BT001</td><td>135mm</td><td>900ml</td><td>730g</td></tr>
+                            <tr><td>61656</td><td>118mm</td><td>850ml</td><td>877g</td></tr>
+                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Gift set combos available — inquire for details</td></tr>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -511,35 +638,49 @@
         <div class="section-inner">
             <div class="section-label">Full Catalog</div>
             <h2 class="section-title">Browse Our 2026<br>Product Collection</h2>
-            <p class="section-sub">22-page catalog covering 6 major product families and 1000+ SKUs. Request the full catalog with pricing via the inquiry form.</p>
+            <p class="section-sub">Complete 22-page catalog covering 6 major product families with 1000+ SKUs. Click any image to enlarge. Request the full catalog with pricing through the inquiry form below.</p>
             
             <div class="catalog-grid">
-                <div class="catalog-item">
+                <div class="catalog-item" onclick="openLightbox('images/page_4.jpg')">
                     <img src="images/page_4.jpg" alt="Wine Glass Collection" loading="lazy">
                     <div class="catalog-overlay">
                         <h3>Wine Glasses</h3>
-                        <p>Integrated stretch-formed & two-piece jointed stemware</p>
+                        <p>Integrated stretch-formed & two-piece jointed</p>
                     </div>
                 </div>
-                <div class="catalog-item">
-                    <img src="images/page_5.jpg" alt="Beer and Juice Glasses" loading="lazy">
+                <div class="catalog-item" onclick="openLightbox('images/page_5.jpg')">
+                    <img src="images/page_5.jpg" alt="Champagne Flutes and Juice" loading="lazy">
                     <div class="catalog-overlay">
-                        <h3>Beer & Juice Glasses</h3>
-                        <p>Machine-blown and pressed beverage glasses</p>
+                        <h3>Champagne & Juice Glasses</h3>
+                        <p>Flutes, martini, juice, and specialty stemware</p>
                     </div>
                 </div>
-                <div class="catalog-item">
-                    <img src="images/page_7.jpg" alt="Champagne Flutes and Cocktail" loading="lazy">
+                <div class="catalog-item" onclick="openLightbox('images/page_7.jpg')">
+                    <img src="images/page_7.jpg" alt="Two-piece jointed stemware" loading="lazy">
                     <div class="catalog-overlay">
-                        <h3>Champagne & Cocktail</h3>
-                        <p>Tall flutes, martini glasses, and specialty stemware</p>
+                        <h3>Jointed Stemware</h3>
+                        <p>Tall champagne flutes, cocktail glasses</p>
                     </div>
                 </div>
-                <div class="catalog-item">
-                    <img src="images/page_18.jpg" alt="Water Jugs and Storage" loading="lazy">
+                <div class="catalog-item" onclick="openLightbox('images/page_18.jpg')">
+                    <img src="images/page_18.jpg" alt="Jugs and Storage" loading="lazy">
                     <div class="catalog-overlay">
                         <h3>Jugs & Storage Jars</h3>
-                        <p>Decorative pitchers, storage jars, and gift sets</p>
+                        <p>Decorative pitchers, jars, and gift sets</p>
+                    </div>
+                </div>
+                <div class="catalog-item" onclick="openLightbox('images/page_10.jpg')">
+                    <img src="images/page_10.jpg" alt="Beer and beverage" loading="lazy">
+                    <div class="catalog-overlay">
+                        <h3>Beer & Juice Glasses</h3>
+                        <p>Machine-blown beverage glassware</p>
+                    </div>
+                </div>
+                <div class="catalog-item" onclick="openLightbox('images/page_21.jpg')">
+                    <img src="images/page_21.jpg" alt="Gift sets" loading="lazy">
+                    <div class="catalog-overlay">
+                        <h3>Gift Sets</h3>
+                        <p>Cup+saucer sets, glass+jug combos</p>
                     </div>
                 </div>
             </div>
@@ -557,16 +698,22 @@
             <div class="contact-grid">
                 <div class="contact-info">
                     <h3>Contact Information</h3>
-                    <p><span class="label">Company:</span> Jinxing Glass</p>
-                    <p><span class="label">Based in:</span> Yiwu, Zhejiang, China</p>
-
+                    <p><span class="label">Supplier:</span> Jinxing Glass (Chongqing, China)</p>
+                    <p><span class="label">Export Channel:</span> Direct inquiry via this form</p>
                     <p><span class="label">Capacity:</span> 500,000 pieces/day</p>
                     <p><span class="label">Main Products:</span> Wine glasses, beer glasses, jugs, shot glasses, storage jars, gift sets</p>
                     <p><span class="label">Target Markets:</span> UAE, Middle East, Africa, Europe, Americas</p>
+                    <p><span class="label">Response Time:</span> Within 24 hours</p>
                     
                     <div style="margin-top: 32px; padding: 20px; background: rgba(255,255,255,0.06); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
-                        <p style="color: #c4975a; font-weight: 600; margin-bottom: 8px;">💡 Why work with us?</p>
-                        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Factory-direct pricing from Yiwu. Massive production capacity ensures fast turnaround. Full catalog available. Samples can be shipped on request.</p>
+                        <p style="color: #c4975a; font-weight: 600; margin-bottom: 8px;">💡 Why buy from us?</p>
+                        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">
+                            • Factory-direct pricing from a 1996-established manufacturer<br>
+                            • Massive capacity ensures fast turnaround<br>
+                            • Detailed specifications available for every product<br>
+                            • Samples can be shipped on request<br>
+                            • Full 22-page catalog with 1000+ SKUs available
+                        </p>
                     </div>
                 </div>
                 
@@ -588,22 +735,34 @@
                         <option value="beer_glasses">Beer & Juice Glasses</option>
                         <option value="jugs">Jugs & Pitchers</option>
                         <option value="shot_glasses">Shot Glasses</option>
-                        <option value="storage">Storage Jars</option>
-                        <option value="sets">Gift Sets / Sets</option>
-                        <option value="full_catalog">Full Catalog</option>
+                        <option value="jointed_stemware">Jointed Stemware</option>
+                        <option value="storage">Storage Jars & Barware</option>
+                        <option value="gift_sets">Gift Sets / Sets</option>
+                        <option value="full_catalog">Full Catalog with Pricing</option>
                         <option value="other">Other</option>
                     </select>
-                    <textarea name="message" placeholder="Tell us about your needs — quantity, target market, preferred shipping, etc. *" required></textarea>
+                    <textarea name="message" placeholder="Tell us your needs — target market, estimated quantity, preferred specs, shipping port, etc. *" required></textarea>
                     <button type="submit">Send Inquiry →</button>
-                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.35); text-align: center;">We'll respond within 24 hours. Contact via WhatsApp preferred for faster replies.</p>
                     <input type="hidden" name="_next" value="thanks.html">
+                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.35); text-align: center;">We'll respond within 24 hours. WhatsApp preferred for faster replies.</p>
                 </form>
             </div>
         </div>
     </section>
 
     <footer>
-        <p>© 2026 Jinxing Glass. All rights reserved. | Yiwu, Zhejiang, China</p>
+        <p>© 2026 Jinxing Glass Export. All rights reserved.</p>
     </footer>
+
+    <script>
+        function toggleSpecs(id) {
+            var table = document.getElementById(id);
+            table.classList.toggle('show');
+        }
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('show');
+        }
+    </script>
 </body>
 </html>
