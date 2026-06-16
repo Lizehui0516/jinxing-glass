@@ -256,30 +256,31 @@
         .product-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
         .product-card .desc { font-size: 0.85rem; color: #888; margin-bottom: 12px; line-height: 1.5; }
         
-        .specs-toggle {
-            font-size: 0.8rem;
-            color: #c4975a;
-            cursor: pointer;
-            font-weight: 500;
-            user-select: none;
-            display: inline-block;
+        .product-card .specs {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e8e8e8;
         }
-        .specs-toggle:hover { text-decoration: underline; }
-        .specs-table {
-            display: none;
-            margin-top: 8px;
+        .product-card .specs-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
             font-size: 0.78rem;
-            border-collapse: collapse;
-            width: 100%;
         }
-        .specs-table.show { display: table; }
-        .specs-table th, .specs-table td {
-            padding: 3px 6px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
+        .product-card .spec-tag {
+            background: #f0ede8;
+            color: #555;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            white-space: nowrap;
         }
-        .specs-table th { color: #999; font-weight: 500; }
-        .specs-table td { color: #555; }
+        .product-card .spec-tag strong { color: #333; }
+        .product-card .more-specs {
+            font-size: 0.72rem;
+            color: #c4975a;
+            margin-top: 6px;
+        }
         
         /* Catalog */
         .catalog-grid {
@@ -291,13 +292,15 @@
             position: relative;
             border-radius: 12px;
             overflow: hidden;
-            aspect-ratio: 16/9;
+            aspect-ratio: 4/3;
             cursor: zoom-in;
+            border: 1px solid #eee;
         }
         .catalog-item img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            background: #f5f5f5;
             transition: transform 0.3s;
         }
         .catalog-item:hover img { transform: scale(1.03); }
@@ -524,20 +527,16 @@
                     <div class="info">
                         <h3>🍷 Wine Glasses</h3>
                         <p class="desc">Integrated stretch-formed wine glasses. Cap 60ml–690ml. Machine-made one-piece seamless forming. Ideal for hotels, restaurants, bars.</p>
-                        <span class="specs-toggle" onclick="toggleSpecs('specs1')">▼ View specifications</span>
-                        <table class="specs-table" id="specs1">
-                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
-                            <tr><td>L10</td><td>112mm</td><td>60ml</td><td>83g</td></tr>
-                            <tr><td>L11</td><td>135mm</td><td>125ml</td><td>110g</td></tr>
-                            <tr><td>L12</td><td>142mm</td><td>160ml</td><td>130g</td></tr>
-                            <tr><td>L13</td><td>152mm</td><td>185ml</td><td>137g</td></tr>
-                            <tr><td>3058</td><td>178mm</td><td>205ml</td><td>173g</td></tr>
-                            <tr><td>3065</td><td>183mm</td><td>240ml</td><td>195g</td></tr>
-                            <tr><td>3057</td><td>197mm</td><td>340ml</td><td>206g</td></tr>
-                            <tr><td>3011</td><td>208mm</td><td>430ml</td><td>252g</td></tr>
-                            <tr><td>M1-3</td><td>230mm</td><td>450ml</td><td>259g</td></tr>
-                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with 50+ wine glass models available</td></tr>
-                        </table>
+                        <div class="specs">
+                            <div class="specs-row">
+                                <span class="spec-tag"><strong>H:</strong> 112–230mm</span>
+                                <span class="spec-tag"><strong>Cap:</strong> 60–450ml</span>
+                                <span class="spec-tag"><strong>Wt:</strong> 83–259g</span>
+                                <span class="spec-tag"><strong>Models:</strong> 50+ SKUs</span>
+                                <span class="spec-tag"><strong>Process:</strong> Stretch Formed</span>
+                            </div>
+                            <div class="more-specs">Popular: L11(135ml), L13(185ml), 3058(205ml), 3057(340ml), M1-3(450ml) · Full spec sheet on request</div>
+                        </div>
                     </div>
                 </div>
                 <div class="product-card">
@@ -545,18 +544,16 @@
                     <div class="info">
                         <h3>🍺 Beer & Beverage</h3>
                         <p class="desc">Machine-blown beer mugs, juice glasses, tumblers. Durable, dishwasher-safe. Perfect for high-volume hospitality.</p>
-                        <span class="specs-toggle" onclick="toggleSpecs('specs2')">▼ View specifications</span>
-                        <table class="specs-table" id="specs2">
-                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
-                            <tr><td>3611</td><td>83mm</td><td>300ml</td><td>180g</td></tr>
-                            <tr><td>3612</td><td>92mm</td><td>410ml</td><td>200g</td></tr>
-                            <tr><td>3310</td><td>104mm</td><td>480ml</td><td>186g</td></tr>
-                            <tr><td>1036</td><td>115mm</td><td>270ml</td><td>255g</td></tr>
-                            <tr><td>1037</td><td>143mm</td><td>350ml</td><td>275g</td></tr>
-                            <tr><td>D079</td><td>131mm</td><td>442ml</td><td>252g</td></tr>
-                            <tr><td>1418</td><td>115mm</td><td>270ml</td><td>250g</td></tr>
-                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with beer & beverage specs available</td></tr>
-                        </table>
+                        <div class="specs">
+                            <div class="specs-row">
+                                <span class="spec-tag"><strong>H:</strong> 83–220mm</span>
+                                <span class="spec-tag"><strong>Cap:</strong> 155–625ml</span>
+                                <span class="spec-tag"><strong>Wt:</strong> 123–410g</span>
+                                <span class="spec-tag"><strong>Models:</strong> 40+ SKUs</span>
+                                <span class="spec-tag"><strong>Process:</strong> Machine-Blown</span>
+                            </div>
+                            <div class="more-specs">Popular: 3612(410ml), 3310(480ml), D079(442ml) · Full spec sheet on request</div>
+                        </div>
                     </div>
                 </div>
                 <div class="product-card">
@@ -564,17 +561,16 @@
                     <div class="info">
                         <h3>🥤 Jugs & Pitchers</h3>
                         <p class="desc">Decorative and functional glass jugs. 500ml–1800ml. Multiple surface patterns — dots, stripes, diamonds, honeycomb.</p>
-                        <span class="specs-toggle" onclick="toggleSpecs('specs3')">▼ View specifications</span>
-                        <table class="specs-table" id="specs3">
-                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
-                            <tr><td>YZ04</td><td>156mm</td><td>500ml</td><td>420g</td></tr>
-                            <tr><td>YZ08</td><td>240mm</td><td>1100ml</td><td>710g</td></tr>
-                            <tr><td>YZ01</td><td>214mm</td><td>1300ml</td><td>800g</td></tr>
-                            <tr><td>YZ07</td><td>200mm</td><td>1600ml</td><td>850g</td></tr>
-                            <tr><td>YZ10</td><td>256mm</td><td>1800ml</td><td>815g</td></tr>
-                            <tr><td>1.8L Jug</td><td>236mm</td><td>1800ml</td><td>1050g</td></tr>
-                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with 30+ jug models available</td></tr>
-                        </table>
+                        <div class="specs">
+                            <div class="specs-row">
+                                <span class="spec-tag"><strong>H:</strong> 140–256mm</span>
+                                <span class="spec-tag"><strong>Cap:</strong> 500–1800ml</span>
+                                <span class="spec-tag"><strong>Wt:</strong> 310–1080g</span>
+                                <span class="spec-tag"><strong>Models:</strong> 30+ SKUs</span>
+                                <span class="spec-tag"><strong>Finish:</strong> Dots/Stripes/Diamond</span>
+                            </div>
+                            <div class="more-specs">Popular: YZ08(1.1L), YZ01(1.3L), YZ10(1.8L) · Gift sets available</div>
+                        </div>
                     </div>
                 </div>
                 <div class="product-card">
@@ -582,17 +578,16 @@
                     <div class="info">
                         <h3>🥃 Shot & Liqueur</h3>
                         <p class="desc">Pressed shot glasses. 10ml–60ml. Solid, weighty feel for bars, minibars, events, and promotion.</p>
-                        <span class="specs-toggle" onclick="toggleSpecs('specs4')">▼ View specifications</span>
-                        <table class="specs-table" id="specs4">
-                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
-                            <tr><td>T601</td><td>68mm</td><td>45ml</td><td>84g</td></tr>
-                            <tr><td>T612</td><td>68mm</td><td>53ml</td><td>85g</td></tr>
-                            <tr><td>T15</td><td>89mm</td><td>60ml</td><td>96g</td></tr>
-                            <tr><td>B001</td><td>62mm</td><td>10ml</td><td>25g</td></tr>
-                            <tr><td>5030</td><td>70mm</td><td>27ml</td><td>97g</td></tr>
-                            <tr><td>K605</td><td>60mm</td><td>60ml</td><td>70g</td></tr>
-                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with 40+ shot glass models available</td></tr>
-                        </table>
+                        <div class="specs">
+                            <div class="specs-row">
+                                <span class="spec-tag"><strong>H:</strong> 48–115mm</span>
+                                <span class="spec-tag"><strong>Cap:</strong> 10–64ml</span>
+                                <span class="spec-tag"><strong>Wt:</strong> 22–119g</span>
+                                <span class="spec-tag"><strong>Models:</strong> 40+ SKUs</span>
+                                <span class="spec-tag"><strong>Process:</strong> Pressed</span>
+                            </div>
+                            <div class="more-specs">Popular: T601(45ml), T15(60ml), 5030(27ml) · Minibar & event ready</div>
+                        </div>
                     </div>
                 </div>
                 <div class="product-card">
@@ -600,17 +595,16 @@
                     <div class="info">
                         <h3>🔧 Jointed Stemware</h3>
                         <p class="desc">Two-piece jointed wine glasses, champagne flutes, cocktail glasses. Elegant design meets production efficiency.</p>
-                        <span class="specs-toggle" onclick="toggleSpecs('specs5')">▼ View specifications</span>
-                        <table class="specs-table" id="specs5">
-                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
-                            <tr><td>6135</td><td>198mm</td><td>305ml</td><td>168g</td></tr>
-                            <tr><td>6136</td><td>201mm</td><td>330ml</td><td>170g</td></tr>
-                            <tr><td>5302</td><td>193mm</td><td>490ml</td><td>255g</td></tr>
-                            <tr><td>6139L</td><td>224mm</td><td>540ml</td><td>210g</td></tr>
-                            <tr><td>5301</td><td>230mm</td><td>200ml</td><td>164g</td></tr>
-                            <tr><td>LX01</td><td>245mm</td><td>155ml</td><td>179g</td></tr>
-                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Full catalog with 40+ jointed stemware models</td></tr>
-                        </table>
+                        <div class="specs">
+                            <div class="specs-row">
+                                <span class="spec-tag"><strong>H:</strong> 155–267mm</span>
+                                <span class="spec-tag"><strong>Cap:</strong> 142–650ml</span>
+                                <span class="spec-tag"><strong>Wt:</strong> 150–269g</span>
+                                <span class="spec-tag"><strong>Models:</strong> 40+ SKUs</span>
+                                <span class="spec-tag"><strong>Process:</strong> 2-Piece Jointed</span>
+                            </div>
+                            <div class="more-specs">Popular: 6136(330ml), 5302(490ml), LX01(champagne flute) · Full spec sheet on request</div>
+                        </div>
                     </div>
                 </div>
                 <div class="product-card">
@@ -618,16 +612,16 @@
                     <div class="info">
                         <h3>🏺 Storage & Barware</h3>
                         <p class="desc">Glass storage jars, decanters, ice buckets, ashtrays. For kitchen, bar, and home use. Giftset combos available.</p>
-                        <span class="specs-toggle" onclick="toggleSpecs('specs6')">▼ View specifications</span>
-                        <table class="specs-table" id="specs6">
-                            <tr><th>Model</th><th>H</th><th>Cap</th><th>Wt</th></tr>
-                            <tr><td>800ST</td><td>179mm</td><td>800ml</td><td>583g</td></tr>
-                            <tr><td>1300</td><td>200mm</td><td>1300ml</td><td>620g</td></tr>
-                            <tr><td>3000</td><td>280mm</td><td>3000ml</td><td>1195g</td></tr>
-                            <tr><td>BT001</td><td>135mm</td><td>900ml</td><td>730g</td></tr>
-                            <tr><td>61656</td><td>118mm</td><td>850ml</td><td>877g</td></tr>
-                            <tr><td colspan="4" style="color:#999; font-size:0.7rem;">Gift set combos available — inquire for details</td></tr>
-                        </table>
+                        <div class="specs">
+                            <div class="specs-row">
+                                <span class="spec-tag"><strong>H:</strong> 118–280mm</span>
+                                <span class="spec-tag"><strong>Cap:</strong> 520–3000ml</span>
+                                <span class="spec-tag"><strong>Wt:</strong> 240–1195g</span>
+                                <span class="spec-tag"><strong>Models:</strong> 30+ SKUs</span>
+                                <span class="spec-tag"><strong>Includes:</strong> Decanters/Buckets</span>
+                            </div>
+                            <div class="more-specs">Jars: 800ST(800ml), 1300(1.3L), 3000(3L) · Decanters & gift sets available</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -641,46 +635,46 @@
             <p class="section-sub">Complete 22-page catalog covering 6 major product families with 1000+ SKUs. Click any image to enlarge. Request the full catalog with pricing through the inquiry form below.</p>
             
             <div class="catalog-grid">
-                <div class="catalog-item" onclick="openLightbox('images/page_4.jpg')">
-                    <img src="images/page_4.jpg" alt="Wine Glass Collection" loading="lazy">
+                <div class="catalog-item" onclick="openLightbox('images/catalog_p4.jpg')">
+                    <img src="images/catalog_p4.jpg" alt="Wine Glass Collection — Stretch Formed & Machine Blown" loading="lazy">
                     <div class="catalog-overlay">
-                        <h3>Wine Glasses</h3>
-                        <p>Integrated stretch-formed & two-piece jointed</p>
+                        <h3>Wine Glasses — Integrated Stretch Formed</h3>
+                        <p>Click to enlarge · Full specs & model numbers visible</p>
                     </div>
                 </div>
-                <div class="catalog-item" onclick="openLightbox('images/page_5.jpg')">
-                    <img src="images/page_5.jpg" alt="Champagne Flutes and Juice" loading="lazy">
+                <div class="catalog-item" onclick="openLightbox('images/catalog_p5.jpg')">
+                    <img src="images/catalog_p5.jpg" alt="Wine & Champagne — Premium Stemware" loading="lazy">
                     <div class="catalog-overlay">
-                        <h3>Champagne & Juice Glasses</h3>
-                        <p>Flutes, martini, juice, and specialty stemware</p>
+                        <h3>Wine & Champagne Glasses</h3>
+                        <p>Click to enlarge · Champagne flutes, brandy, martini</p>
                     </div>
                 </div>
-                <div class="catalog-item" onclick="openLightbox('images/page_7.jpg')">
-                    <img src="images/page_7.jpg" alt="Two-piece jointed stemware" loading="lazy">
+                <div class="catalog-item" onclick="openLightbox('images/catalog_p6.jpg')">
+                    <img src="images/catalog_p6.jpg" alt="Two-Piece Jointed Wine Glasses" loading="lazy">
                     <div class="catalog-overlay">
                         <h3>Jointed Stemware</h3>
-                        <p>Tall champagne flutes, cocktail glasses</p>
+                        <p>Click to enlarge · 2-piece welded wine glasses</p>
                     </div>
                 </div>
-                <div class="catalog-item" onclick="openLightbox('images/page_18.jpg')">
-                    <img src="images/page_18.jpg" alt="Jugs and Storage" loading="lazy">
+                <div class="catalog-item" onclick="openLightbox('images/catalog_p11.jpg')">
+                    <img src="images/catalog_p11.jpg" alt="Pressed Glass Collection" loading="lazy">
                     <div class="catalog-overlay">
-                        <h3>Jugs & Storage Jars</h3>
-                        <p>Decorative pitchers, jars, and gift sets</p>
+                        <h3>Pressed Glass</h3>
+                        <p>Click to enlarge · Tea cups, saucers, heavy bottom</p>
                     </div>
                 </div>
-                <div class="catalog-item" onclick="openLightbox('images/page_10.jpg')">
-                    <img src="images/page_10.jpg" alt="Beer and beverage" loading="lazy">
+                <div class="catalog-item" onclick="openLightbox('images/catalog_p10.jpg')">
+                    <img src="images/catalog_p10.jpg" alt="Beer and beverage glasses" loading="lazy">
                     <div class="catalog-overlay">
                         <h3>Beer & Juice Glasses</h3>
-                        <p>Machine-blown beverage glassware</p>
+                        <p>Click to enlarge · Machine-blown beverage glassware</p>
                     </div>
                 </div>
-                <div class="catalog-item" onclick="openLightbox('images/page_21.jpg')">
-                    <img src="images/page_21.jpg" alt="Gift sets" loading="lazy">
+                <div class="catalog-item" onclick="openLightbox('images/catalog_p18.jpg')">
+                    <img src="images/catalog_p18.jpg" alt="Glass jugs and storage jars" loading="lazy">
                     <div class="catalog-overlay">
-                        <h3>Gift Sets</h3>
-                        <p>Cup+saucer sets, glass+jug combos</p>
+                        <h3>Jugs & Storage Jars</h3>
+                        <p>Click to enlarge · Pitchers, jars, and gift sets</p>
                     </div>
                 </div>
             </div>
@@ -755,10 +749,6 @@
     </footer>
 
     <script>
-        function toggleSpecs(id) {
-            var table = document.getElementById(id);
-            table.classList.toggle('show');
-        }
         function openLightbox(src) {
             document.getElementById('lightbox-img').src = src;
             document.getElementById('lightbox').classList.add('show');
